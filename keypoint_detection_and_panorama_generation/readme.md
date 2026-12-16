@@ -60,6 +60,8 @@ Generar una panorámica de alta calidad utilizando técnicas de visión por comp
 8. Estimación de homografías para el alineamiento geométrico.
 9. Generación de la panorámica final mediante image stitching.
 
+Harris corner detection used a relative threshold of 0.01 (1% of the maximum Harris response, blockSize=2, ksize=3, k=0.04), chosen to keep strong, repeatable corners without saturating the image with weak points.
+
 ## Resultados
 
 El proyecto demuestra cómo técnicas clásicas de visión por computadora pueden combinar múltiples fotografías superpuestas en una única representación panorámica. La utilización de métodos robustos de detección y emparejamiento permite estimar transformaciones geométricas precisas y minimizar errores de alineamiento.
