@@ -17,7 +17,6 @@ Evaluar qué tan bien los métodos clásicos de detección y descripción de car
 - Emparejamiento de características con distancia de Hamming
 - Prueba de razón de Lowe
 - Verificación geométrica con RANSAC y estimación de homografía
-- Preprocesamiento: igualación de altura entre imágenes
 
 ## Tecnologías Utilizadas
 
@@ -30,12 +29,11 @@ Evaluar qué tan bien los métodos clásicos de detección y descripción de car
 ## Metodología
 
 1. Carga de las dos perspectivas de Google Street View.
-2. Igualación de altura entre imágenes conservando la proporción, para que la escala sea comparable.
-3. Conversión a escala de grises.
-4. Detección de esquinas con Harris (blockSize=2, ksize=3, k=0.04) comparando tres umbrales relativos: 0.008, 0.01 y 0.02.
-5. Detección de puntos clave y descriptores con ORB (nfeatures=2000, edgeThreshold=30).
-6. Emparejamiento con BFMatcher y distancia de Hamming, filtrado con la prueba de razón de Lowe.
-7. Verificación geométrica con RANSAC (umbral de reproyección 5.0) y estimación de homografía.
+2. Conversión a escala de grises.
+3. Detección de esquinas con Harris (blockSize=2, ksize=3, k=0.04) comparando tres umbrales relativos: 0.008, 0.01 y 0.02.
+4. Detección de puntos clave y descriptores con ORB (nfeatures=2000, edgeThreshold=30).
+5. Emparejamiento con BFMatcher y distancia de Hamming, filtrado con la prueba de razón de Lowe.
+6. Verificación geométrica con RANSAC (umbral de reproyección 5.0) y estimación de homografía.
 
 ## Resultados
 
