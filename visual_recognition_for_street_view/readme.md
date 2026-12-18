@@ -4,19 +4,22 @@ Aplicación de Harris y ORB para la identificación de puntos clave, descriptore
 
 ## Descripción
 
-Este proyecto analiza dos perspectivas del Palacio Postal de la Ciudad de México obtenidas de Google Street View. Se aplican técnicas clásicas de visión por computadora para detectar esquinas con Harris, identificar puntos clave y descriptores binarios con ORB, emparejar características entre ambas vistas y verificar geométricamente las correspondencias con RANSAC.
+Este proyecto analiza dos perspectivas del Palacio Postal de la Ciudad de México obtenidas de Google Street View. El pipeline completo detecta esquinas con Harris comparando umbrales, detecta y describe puntos clave con ORB y SIFT, empareja características entre ambas vistas con BFMatcher y kNN filtrando con la prueba de razón de Lowe, y verifica geométricamente las correspondencias con RANSAC y estimación de homografía. Finalmente, compara ORB vs SIFT mediante métricas de correspondencias e inliers y visualiza los resultados.
 
 ## Objetivo
 
-Evaluar qué tan bien los métodos clásicos de detección y descripción de características reconocen el mismo edificio urbano desde dos puntos de vista distintos, cuantificando el efecto del umbral de Harris, la prueba de razón de Lowe y la verificación geométrica con RANSAC.
+Identificar y emparejar características visuales del Palacio Postal entre dos vistas de Google Street View, comparando la detección de esquinas con Harris y los detectores/descriptores ORB y SIFT, para evaluar qué tan bien reconocen el mismo edificio urbano desde dos puntos de vista distintos mediante correspondencias, inliers y verificación geométrica con RANSAC.
 
 ## Habilidades Demostradas
 
-- Detección de esquinas con Harris y análisis de umbrales
-- Detección de puntos clave y descriptores binarios con ORB
-- Emparejamiento de características con distancia de Hamming
+- Detección de esquinas con Harris y comparación de umbrales
+- Detección de puntos clave y descriptores binarios con ORB (BRIEF, Hamming)
+- Detección de puntos clave y descripción con SIFT
+- Emparejamiento de características con BFMatcher y kNN
 - Prueba de razón de Lowe
 - Verificación geométrica con RANSAC y estimación de homografía
+- Análisis comparativo ORB vs SIFT con métricas de correspondencias e inliers
+- Visualización de resultados
 
 ## Tecnologías Utilizadas
 
