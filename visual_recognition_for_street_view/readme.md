@@ -26,6 +26,28 @@ Evaluar qué tan bien los métodos clásicos de detección y descripción de car
 - Matplotlib
 - Jupyter Notebook (Google Colab)
 
+## Estructura del proyecto
+
+```text
+visual_recognition_for_street_view/
+├── Visual_Recognition_Applied_to_Google_Street_View.ipynb
+├── data/
+│   ├── museo_palacio_postal1.png
+│   ├── museo_palacio_postal2.png
+│   ├── identificacion_visual_keypoints.png
+│   └── pipeline.png
+├── docs/
+│   └── Visual_Recognition_through_feature_detection_in_google_street_view.docx
+├── outputs/
+│   ├── algoritmo_de_Harris.png
+│   ├── orb_puntosclave.png
+│   ├── orb_correspondencias.png
+│   ├── sift_puntosclave.png
+│   ├── sift_correspondencias.png
+│   └── sift_correspondencias_simplificado.png
+└── readme.md
+```
+
 ## Metodología
 
 1. Carga de las dos perspectivas de Google Street View.
@@ -54,12 +76,22 @@ Al pasar de 0.008 a 0.02, los píxeles marcados bajan 52.7% en la Imagen 1 y 54.
 - Puntos clave ORB: 2,000 en cada perspectiva (tope de nfeatures alcanzado).
 - Correspondencias aceptadas con la prueba de razón de Lowe: 37.
 - Inliers tras RANSAC: 7 de 37 (18.92%).
+- Correspondencias iniciales con SIFT: 423.
+- Inliers tras RANSAC con SIFT: 236 de 423 (55.8%).
 
 El porcentaje de inliers es bajo por dos razones: la fachada del Palacio Postal es repetitiva (ventanas y arcos casi idénticos generan descriptores ambiguos) y la homografía asume una escena plana, mientras que el edificio es tridimensional y se observa desde dos ángulos; RANSAC rescata los puntos del plano dominante, como la cornisa y la marquesina.
 
+Comparación ORB vs SIFT:
+
+| Método | Correspondencias iniciales | Inliers tras RANSAC | Porcentaje de inliers |
+|---|---|---|---|
+| ORB | 37 | 7 | 18.92% |
+| SIFT | 423 | 236 | 55.8% |
+
+SIFT produjo más de 11 veces las correspondencias y unas 34 veces los inliers de ORB en este par de imágenes, con la salvedad de parámetros distintos.
+
 ## Trabajo futuro
 
-- Comparar con SIFT sobre el mismo par de imágenes, con el mismo ratio y el mismo RANSAC.
 - Probar matriz fundamental como modelo geométrico alternativo a la homografía.
 - Contar esquinas de Harris por componentes conectados en lugar de píxeles marcados.
 
