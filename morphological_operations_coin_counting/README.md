@@ -1,38 +1,44 @@
-# Morphological Operations — Touching Coin Counting
+# 🪙 Operaciones Morfológicas — Conteo de Monedas que se Tocan
 
-Classical computer vision project in Python (OpenCV, NumPy) that segments and counts coins that touch each other in a photograph, using morphological operations instead of a trained model.
+Proyecto de visión por computadora clásica en Python (OpenCV, NumPy) que segmenta y cuenta monedas que se tocan entre sí en una fotografía, utilizando operaciones morfológicas en lugar de un modelo entrenado.
 
-Author: Zaifen King Loeza · December 2026
+---
 
-## Objective
+## 📌 Descripción
 
-Count touching coins in a single image by cleaning the segmentation mask with morphological operations and separating objects with connected components, distinguishing real coins from residual noise by component area.
+Este proyecto implementa un pipeline clásico de visión por computadora para segmentar monedas que se tocan entre sí en una sola imagen. La máscara de segmentación se limpia con operaciones morfológicas y los objetos se separan mediante componentes conectados, distinguiendo las monedas reales del ruido residual por el área de cada componente.
 
-## Pipeline
+---
 
-1. Load image (`data/coins.jpeg`)
-2. Convert to grayscale
-3. Gaussian blur (5x5) to reduce noise and glare
-4. Otsu thresholding for automatic binarization
-5. Morphological opening to remove small noise
-6. Morphological closing to fill gaps inside coins
-7. Hole filling
-8. Connected-components analysis and area-based filtering
+## 🎯 Objetivo
 
-## Results
+Contar monedas que se tocan en una sola imagen limpiando la máscara de segmentación con operaciones morfológicas y separando los objetos con componentes conectados, distinguiendo las monedas reales del ruido residual por el área del componente.
 
-- Otsu threshold calculated automatically: **132.0**
-- Opening: elliptical kernel **7x7** selected; white pixels went from 1,351,716 to 1,347,383 (**0.32% removed**)
-- Closing: kernel **3x3** selected after evaluating 3, 5, 7 and 9
-- Hole filling: 19,695 pixels filled (**+1.457%**)
-- Connected components: **27 detected** — **13 large components** with areas between 56,509 and 219,420 pixels, and 14 small components between 20 and 340 pixels identified as residual noise
+---
 
-## Honest limitations
+## 🧠 Habilidades Demostradas
 
-- The largest components (219,420 and 180,767 pixels) are much bigger than the typical coin cluster (~77k–80k), which indicates some touching coins remain merged into a single component. Erosion-based separation is the next step to resolve merged coins before reporting a final count.
-- The method depends on a dark, uniform background and even lighting; strong shadows or overlapping coins break the Otsu segmentation.
+- Umbralización automática de Otsu
+- Apertura y cierre morfológicos con comparación de tamaños de kernel
+- Relleno de huecos (hole filling)
+- Análisis de componentes conectados con filtrado de ruido por área
+- Interpretación honesta de resultados: componentes fusionados y límites del método
 
-## Project structure
+---
+
+## 🛠️ Tecnologías Utilizadas
+
+- Python
+- OpenCV
+- NumPy
+- Matplotlib
+- Jupyter / Google Colab
+
+Para ejecutarlo, abrir `morphological_operations_coin_counter.ipynb` en Jupyter o Google Colab, subir `data/coins.jpeg` cuando se solicite y ejecutar las celdas en orden.
+
+---
+
+## 📁 Estructura del Proyecto
 
 ```text
 morphological_operations_coin_counting/
@@ -45,16 +51,57 @@ morphological_operations_coin_counting/
 └── morphological_operations_coin_counter.ipynb
 ```
 
-## How to run
+---
 
-Open `morphological_operations_coin_counter.ipynb` in Jupyter or Google Colab, upload `data/coins.jpeg` when prompted, and run the cells in order. Requirements: Python, OpenCV, NumPy, Matplotlib.
+## 🔬 Metodología
 
-## Skills demonstrated
+1. Cargar la imagen (`data/coins.jpeg`)
+2. Convertir a escala de grises
+3. Desenfoque gaussiano (5x5) para reducir ruido y brillo
+4. Umbralización de Otsu para binarización automática
+5. Apertura morfológica para eliminar ruido pequeño
+6. Cierre morfológico para rellenar huecos dentro de las monedas
+7. Relleno de huecos (hole filling)
+8. Análisis de componentes conectados y filtrado por área
 
-- Otsu automatic thresholding
-- Morphological opening and closing with kernel-size comparison
-- Hole filling
-- Connected-components analysis with area-based noise filtering
-- Honest result interpretation: merged components and method limits
+---
 
-Part of the [Computer Vision portfolio](https://github.com/ZaifenKL/Computer_Vision_Mono).
+## 📊 Resultados
+
+- Umbral de Otsu calculado automáticamente: **132.0**
+- Apertura: kernel elíptico **7x7** seleccionado; los píxeles blancos pasaron de 1,351,716 a 1,347,383 (**0.32% eliminado**)
+- Cierre: kernel **3x3** seleccionado después de evaluar 3, 5, 7 y 9
+- Relleno de huecos: 19,695 píxeles rellenados (**+1.457%**)
+- Componentes conectados: **27 detectados** — **13 componentes grandes** con áreas entre 56,509 y 219,420 píxeles, y 14 componentes pequeños entre 20 y 340 píxeles identificados como ruido residual
+
+---
+
+## 💡 Conceptos de Computer Vision
+
+- Segmentación por umbralización automática (Otsu)
+- Operaciones morfológicas: apertura y cierre
+- Relleno de huecos en máscaras binarias
+- Componentes conectados y filtrado por área
+
+---
+
+## 🚀 Aplicaciones
+
+- Conteo de objetos que se tocan en una imagen
+- Limpieza de máscaras de segmentación
+- Separación de ruido residual de objetos reales por área
+
+---
+
+## 🔭 Trabajo futuro
+
+- Los componentes más grandes (219,420 y 180,767 píxeles) son mucho mayores que el grupo típico de monedas (~77k–80k), lo que indica que algunas monedas que se tocan permanecen fusionadas en un solo componente. La separación basada en erosión es el siguiente paso para resolver las monedas fusionadas antes de reportar un conteo final.
+- El método depende de un fondo oscuro y uniforme y de una iluminación pareja; las sombras fuertes o las monedas superpuestas rompen la segmentación de Otsu.
+
+---
+
+## 👩‍💻 Autor
+
+**Zaifen King Loeza** · Diciembre 2026
+
+Parte del [portafolio de Computer Vision](https://github.com/ZaifenKL/Computer_Vision_Mono).
